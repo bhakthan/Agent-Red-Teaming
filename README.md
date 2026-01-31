@@ -19,6 +19,14 @@
   <a href="#-resources">Resources</a>
 </p>
 
+<p align="center">
+  <img src="images/AIRedTeaming.png" alt="AI Red Teaming overview" width="800" />
+</p>
+
+<p align="center">
+  <img src="images/AgentRedTeaming.png" alt="Agent red teaming workflow" width="800" />
+</p>
+
 ---
 
 ## 🎯 What is AI Red Teaming?
