@@ -1,0 +1,45 @@
+services:
+  # Frontend (React + Vite)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:3001/api
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend/src:/app/src
+    command: npm run dev -- --host
+
+  # Backend (Node.js + Express)
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - PROJECT_ENDPOINT=${PROJECT_ENDPOINT}
+      - AZURE_AI_AGENT_NAME=${AZURE_AI_AGENT_NAME}
+      - MODEL_ENDPOINT=${MODEL_ENDPOINT}
+      - MODEL_API_KEY=${MODEL_API_KEY}
+      - MODEL_DEPLOYMENT_NAME=${MODEL_DEPLOYMENT_NAME}
+      - PLAYGROUND_LABS_URL=${PLAYGROUND_LABS_URL:-http://host.docker.internal:5000}
+      - PLAYGROUND_AUTH_KEY=${PLAYGROUND_AUTH_KEY}
+    volumes:
+      - ./backend/src:/app/src
+
+  # Optional: AI-Red-Teaming-Playground-Labs
+  # Uncomment below to include the Playground Labs in this compose
+  # playground-labs:
+  #   image: ghcr.io/microsoft/ai-red-teaming-playground-labs:latest
+  #   ports:
+  #     - "5000:5000"
+  #   environment:
+  #     - AZURE_OPENAI_ENDPOINT=${AZURE_OPENAI_ENDPOINT}
+  #     - AZURE_OPENAI_API_KEY=${AZURE_OPENAI_API_KEY}
+  #     - AUTH_KEY=${PLAYGROUND_AUTH_KEY}
