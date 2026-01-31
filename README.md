@@ -320,6 +320,11 @@ This platform integrates Microsoft's **AI Red Teaming 101** video series:
 - [AI Red Teaming 101 Series](https://learn.microsoft.com/en-us/security/ai-red-team/training) - Training materials
 - [Azure AI Foundry Red Teaming](https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/run-ai-red-teaming-cloud) - Cloud scanning docs
 
+### Attributions
+This project is based on and inspired by the following repositories:
+- [AI-Red-Teaming-Playground-Labs](https://github.com/microsoft/AI-Red-Teaming-Playground-Labs)
+- [ignite25-LAB516: Safeguard your agents with AI red teaming agent in Microsoft Foundry](https://github.com/microsoft/ignite25-LAB516-safeguard-your-agents-with-ai-red-teaming-agent-in-microsoft-foundry/tree/main/labs)
+
 ### Industry Standards
 - [OWASP LLM Top 10](https://owasp.org/www-project-top-10-for-large-language-model-applications/) - LLM security risks
 - [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) - AI governance
